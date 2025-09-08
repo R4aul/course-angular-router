@@ -1,1 +1,5 @@
-<h1>My home component</h1>
+<app-products 
+    [products]="products" 
+    (loadMoreProducts)="loadMoreProducts($event)"
+    >
+</app-products>
