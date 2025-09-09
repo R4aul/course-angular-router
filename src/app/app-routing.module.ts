@@ -43,6 +43,10 @@ const routes: Routes = [
     path:'cart',
     component:MyCartComponent
   },
+  {
+    path:'**',
+    component:NotFoundComponent
+  }
 ];
 
 @NgModule({
