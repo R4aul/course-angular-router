@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ProductsService } from "../../services/products.service";
 import { Product } from 'src/app/models/product.model';
-import { log } from 'console';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -13,15 +13,20 @@ export class HomeComponent implements OnInit{
   products : Product[] = []
   limit = 10;
   offset = 0;
+  productId : string | null = null;
 
   constructor(
-    private productsService : ProductsService
+    private productsService : ProductsService,
+    private router : ActivatedRoute,
   ){}
 
   ngOnInit(): void {
     this.productsService.getAll(10, 0).subscribe((data) => {
       this.products = data;
       this.offset += this.limit;
+    });
+    this.router.queryParamMap.subscribe(params=>{
+      this.productId = params.get('product')
     });
   }
 
