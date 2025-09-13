@@ -16,7 +16,7 @@ export class ProfileComponent implements OnInit{
   ){}
 
   ngOnInit(): void {
-    this.autService.getProfile().subscribe((data)=>{
+    this.autService.user$.subscribe((data)=>{
       this.user = data
     })
   }
